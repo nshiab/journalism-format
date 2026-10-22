@@ -1,4 +1,4 @@
-[**Journalism Format v1.1.14**](../index.md)
+[**Journalism Format v1.1.15**](../index.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **dataToArrays**\<`T`\>(`data`): \{ \[K in string \| number \| symbol\]: T\[K\]\[\] \}
 
-Defined in: [dataToArrays.ts:49](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/dataToArrays.ts#L49)
+Defined in: [dataToArrays.ts:49](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/dataToArrays.ts#L49)
 
 Transforms an array of objects into an object of arrays. This function is the inverse of `arraysToData` and is useful for converting data from a row-based format to a columnar format.
 

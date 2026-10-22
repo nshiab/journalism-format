@@ -1,8 +1,8 @@
-[**Journalism Format v1.1.14**](index.md)
+[**Journalism Format v1.1.15**](index.md)
 
 ***
 
-# Journalism Format v1.1.14
+# Journalism Format v1.1.15
 
 ## Formatting
 

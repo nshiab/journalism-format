@@ -1,4 +1,4 @@
-**Journalism Format v1.1.14**
+**Journalism Format v1.1.15**
 
 ***
 
@@ -59,7 +59,7 @@ If you wish to contribute, please check the
 
 > **arraysToData**\<`T`\>(`data`): \{ \[K in string \| number \| symbol\]: T\[K\]\[number\] \}[]
 
-Defined in: [arraysToData.ts:52](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/arraysToData.ts#L52)
+Defined in: [arraysToData.ts:52](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/arraysToData.ts#L52)
 
 Transforms an object of arrays into an array of objects. This function is useful for converting data from a columnar format to a row-based format, which is common in data processing and visualization.
 
@@ -132,7 +132,7 @@ console.log(plotPoints);
 
 > **camelCase**(`input`): `string`
 
-Defined in: [camelCase.ts:30](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/camelCase.ts#L30)
+Defined in: [camelCase.ts:30](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/camelCase.ts#L30)
 
 Converts a string into camelCase. This is useful for creating variable names or object keys from human-readable text.
 
@@ -176,7 +176,7 @@ console.log(result3); // "journalism"
 
 > **capitalize**(`string`): `string`
 
-Defined in: [capitalize.ts:28](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/capitalize.ts#L28)
+Defined in: [capitalize.ts:28](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/capitalize.ts#L28)
 
 Capitalizes the first letter of a given string.
 
@@ -220,7 +220,7 @@ console.log(singleChar); // "A"
 
 > **dataAsCsv**(`arrayOfObjects`): `string`
 
-Defined in: [dataAsCsv.ts:94](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/dataAsCsv.ts#L94)
+Defined in: [dataAsCsv.ts:94](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/dataAsCsv.ts#L94)
 
 Converts an array of objects into a CSV (Comma-Separated Values) string.
 
@@ -267,7 +267,7 @@ console.log(csvString);
 
 > **dataToArrays**\<`T`\>(`data`): \{ \[K in string \| number \| symbol\]: T\[K\]\[\] \}
 
-Defined in: [dataToArrays.ts:49](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/dataToArrays.ts#L49)
+Defined in: [dataToArrays.ts:49](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/dataToArrays.ts#L49)
 
 Transforms an array of objects into an object of arrays. This function is the inverse of `arraysToData` and is useful for converting data from a row-based format to a columnar format.
 
@@ -337,7 +337,7 @@ console.log(separatedVariables);
 
 > **formatDate**(`date`, `format`, `options?`): `string`
 
-Defined in: [formatDate.ts:55](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/formatDate.ts#L55)
+Defined in: [formatDate.ts:55](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/formatDate.ts#L55)
 
 Formats a `Date` object into a human-readable string based on a specified format, style, and time zone. This function provides flexible date and time formatting options, including support for UTC, different linguistic styles (English/French), and various display preferences like abbreviations and zero-padding.
 
@@ -440,7 +440,7 @@ console.log(isoFormatted); // "2024-03-15"
 
 > **formatNumber**(`number`, `options?`): `string`
 
-Defined in: [formatNumber.ts:62](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/formatNumber.ts#L62)
+Defined in: [formatNumber.ts:62](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/formatNumber.ts#L62)
 
 Formats a number according to specified style, rounding, and display options. This versatile function can handle various numerical formatting needs.
 
@@ -571,7 +571,7 @@ console.log(position2); // "2e"
 
 > **normalizeString**(`string`, `options?`): `string`
 
-Defined in: [normalizeString.ts:48](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/normalizeString.ts#L48)
+Defined in: [normalizeString.ts:48](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/normalizeString.ts#L48)
 
 Normalizes a string by converting it to lowercase, stripping accents, punctuation (optional), and trimming whitespace.
 
@@ -643,7 +643,7 @@ console.log(normalized); // "emailexamplecom"
 
 > **prettyDuration**(`start`, `options?`): `string`
 
-Defined in: [prettyDuration.ts:49](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/prettyDuration.ts#L49)
+Defined in: [prettyDuration.ts:49](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/prettyDuration.ts#L49)
 
 Formats a duration into a human-readable string, breaking it down into years, months, days, hours, minutes, seconds, and milliseconds. This function is useful for displaying elapsed time in a user-friendly format, such as for performance logging, task completion times, or general time tracking.
 
@@ -732,7 +732,7 @@ console.log(specificDuration); // Returns "22 days, 6 h, 3 min, 15 sec, 0 ms"
 
 > **printTable**(`data`, `options?`): `void`
 
-Defined in: [printTable.ts:39](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/printTable.ts#L39)
+Defined in: [printTable.ts:39](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/printTable.ts#L39)
 
 Prints a formatted table to the console with support for word wrapping within cells.
 Unlike console.table(), this function properly handles multi-line content within cells,
@@ -803,7 +803,7 @@ printTable([types, ...data], { typesRowIndex: 0 });
 
 > **round**(`number`, `options?`): `number`
 
-Defined in: [round.ts:72](https://github.com/nshiab/journalism-format/blob/v1.1.14/src/format/round.ts#L72)
+Defined in: [round.ts:72](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/round.ts#L72)
 
 Rounds a number based on specified criteria: a fixed number of decimal places, to the nearest integer multiple, or to a specific number of significant digits. This function provides flexible rounding capabilities essential for data presentation and numerical accuracy.
 
