@@ -1,4 +1,4 @@
-[**Journalism Format v1.1.15**](../index.md)
+[**Journalism Format v1.1.16**](../index.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **formatDate**(`date`, `format`, `options?`): `string`
 
-Defined in: [formatDate.ts:55](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/formatDate.ts#L55)
+Defined in: [formatDate.ts:55](https://github.com/nshiab/journalism-format/blob/v1.1.16/src/format/formatDate.ts#L55)
 
 Formats a `Date` object into a human-readable string based on a specified format, style, and time zone. This function provides flexible date and time formatting options, including support for UTC, different linguistic styles (English/French), and various display preferences like abbreviations and zero-padding.
 

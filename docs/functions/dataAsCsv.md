@@ -1,4 +1,4 @@
-[**Journalism Format v1.1.15**](../index.md)
+[**Journalism Format v1.1.16**](../index.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **dataAsCsv**(`arrayOfObjects`): `string`
 
-Defined in: [dataAsCsv.ts:94](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/dataAsCsv.ts#L94)
+Defined in: [dataAsCsv.ts:94](https://github.com/nshiab/journalism-format/blob/v1.1.16/src/format/dataAsCsv.ts#L94)
 
 Converts an array of objects into a CSV (Comma-Separated Values) string.
 

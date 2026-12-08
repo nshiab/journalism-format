@@ -1,4 +1,4 @@
-[**Journalism Format v1.1.15**](../index.md)
+[**Journalism Format v1.1.16**](../index.md)
 
 ***
 
@@ -8,7 +8,7 @@
 
 > **round**(`number`, `options?`): `number`
 
-Defined in: [round.ts:72](https://github.com/nshiab/journalism-format/blob/v1.1.15/src/format/round.ts#L72)
+Defined in: [round.ts:72](https://github.com/nshiab/journalism-format/blob/v1.1.16/src/format/round.ts#L72)
 
 Rounds a number based on specified criteria: a fixed number of decimal places, to the nearest integer multiple, or to a specific number of significant digits. This function provides flexible rounding capabilities essential for data presentation and numerical accuracy.
 
