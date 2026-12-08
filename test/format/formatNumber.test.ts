@@ -256,6 +256,27 @@ test("should return the number abbreviated to T", () => {
   const string = formatNumber(1500000000000, { abbreviation: true });
   expect(string).toStrictEqual("1.5T");
 });
+test.each([
+  { value: 0.5, expected: "0.5" },
+  { value: -0.5, expected: "-0.5" },
+  { value: 999_999_999_999.999, expected: "999.999999999999B" },
+  { value: 1e15, expected: "1,000T" },
+  { value: -1e15, expected: "-1,000T" },
+])("should abbreviate $value within the available units", ({ value, expected }) => {
+  expect(formatNumber(value, { abbreviation: true })).toStrictEqual(expected);
+});
+test.each([
+  { value: 999.9, options: { decimals: 0 }, expected: "1K" },
+  { value: 999_999, options: { decimals: 0 }, expected: "1M" },
+  { value: 999_950, options: { decimals: 1 }, expected: "1M" },
+  { value: -999_999, options: { decimals: 1, fixed: true, prefix: "$" }, expected: "-$1.0M" },
+  { value: 999_999, options: { significantDigits: 3 }, expected: "1M" },
+  { value: 999_999, options: { nearestInteger: 10 }, expected: "1M" },
+  { value: 999_999, options: { fixed: true }, expected: "1M" },
+  { value: 999_999_999_999_999, options: { round: true }, expected: "1,000T" },
+])("should format $value as $expected after rounding", ({ value, options, expected }) => {
+  expect(formatNumber(value, { abbreviation: true, ...options })).toStrictEqual(expected);
+});
 test("should return the number abbreviated with prefix and suffix", () => {
   const string = formatNumber(1500, {
     abbreviation: true,
