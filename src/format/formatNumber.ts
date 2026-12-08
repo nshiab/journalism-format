@@ -2,26 +2,23 @@ import round from "./round.ts";
 import { transformPositionToCbcStyle } from "./helpers/transformPositionToCbcStyle.ts";
 import { transformPositionToRcStyle } from "./helpers/transformPositionToRcStyle.ts";
 
+const abbreviations = ["", "K", "M", "B", "T"];
+
+function getAbbreviationIndex(number: number, maximumIndex: number): number {
+  if (!Number.isFinite(number)) return 0;
+
+  const magnitude = Math.abs(number);
+  let index = 0;
+  while (index < maximumIndex && magnitude >= 1000 ** (index + 1)) {
+    index++;
+  }
+  return index;
+}
+
 /**
  * Formats a number according to specified style, rounding, and display options. This versatile function can handle various numerical formatting needs.
  *
  * The function supports two main styles: "cbc" (Canadian Broadcasting Corporation style, typically English) and "rc" (Radio-Canada style, typically French), which dictate the thousands separator and decimal marker.
- *
- * @param number The number to be formatted.
- * @param options An object containing various formatting options.
- * @param options.style The formatting style to apply. Can be "cbc" (default, typically English with comma thousands separator and dot decimal) or "rc" (typically French with space thousands separator and comma decimal).
- * @param options.sign If `true`, a "+" sign will be prepended to positive numbers. Negative numbers always retain their "-" sign. Defaults to `false`.
- * @param options.round If `true`, the number will be rounded to the nearest integer or based on `decimals`, `significantDigits`, or `nearestInteger` options. Defaults to `false`.
- * @param options.decimals The number of decimal places to round to.
- * @param options.significantDigits The number of significant digits to round to.
- * @param options.fixed If `true`, the number will be displayed with a fixed number of decimal places as specified by `decimals`, padding with zeros if necessary. Defaults to `false`.
- * @param options.nearestInteger The base to which the number should be rounded (e.g., 10 for rounding to the nearest ten, 100 for nearest hundred).
- * @param options.abbreviation If `true`, the number will be abbreviated (e.g., 1,200,000 becomes "1.2M"). Defaults to `false`.
- * @param options.prefix A string to prepend before the formatted number.
- * @param options.suffix A string to append after the formatted number.
- * @param options.position If `true`, formats the number as an ordinal position (e.g., "1st", "2nd" in English, "1er", "2e" in French).
- *
- * @returns The formatted number as a string.
  *
  * @example
  * ```ts
@@ -56,6 +53,27 @@ import { transformPositionToRcStyle } from "./helpers/transformPositionToRcStyle
  * const position2 = formatNumber(2, { position: true, style: "rc" });
  * console.log(position2); // "2e"
  * ```
+ * @example
+ * ```ts
+ * const abbreviated = formatNumber(999_999, { abbreviation: true, decimals: 0 });
+ * console.log(abbreviated); // "1M"
+ * ```
+ *
+ * @param number The number to be formatted.
+ * @param options An object containing various formatting options.
+ * @param options.style The formatting style to apply. Can be "cbc" (default, typically English with comma thousands separator and dot decimal) or "rc" (typically French with space thousands separator and comma decimal).
+ * @param options.sign If `true`, a "+" sign will be prepended to positive numbers. Negative numbers always retain their "-" sign. Defaults to `false`.
+ * @param options.round If `true`, the number will be rounded to the nearest integer or based on `decimals`, `significantDigits`, or `nearestInteger` options. Defaults to `false`.
+ * @param options.decimals The number of decimal places to round to.
+ * @param options.significantDigits The number of significant digits to round to.
+ * @param options.fixed If `true`, the number will be displayed with a fixed number of decimal places as specified by `decimals`, padding with zeros if necessary. Defaults to `false`.
+ * @param options.nearestInteger The base to which the number should be rounded (e.g., 10 for rounding to the nearest ten, 100 for nearest hundred).
+ * @param options.abbreviation If `true`, abbreviates numbers using K, M, B, or T, with T as the largest unit. Rounding to 1,000 advances to the next available unit. Defaults to `false`.
+ * @param options.prefix A string to prepend before the formatted number.
+ * @param options.suffix A string to append after the formatted number.
+ * @param options.position If `true`, formats the number as an ordinal position (e.g., "1st", "2nd" in English, "1er", "2e" in French).
+ *
+ * @returns The formatted number as a string.
  * @category Formatting
  */
 
@@ -108,12 +126,11 @@ export default function formatNumber(
     ...options,
   };
 
-  let abbreviation = "";
-  if (mergedOptions.abbreviation && number !== 0) {
-    const abbreviations = ["", "K", "M", "B", "T"];
-    const index = Math.floor(Math.log10(Math.abs(number)) / 3);
-    abbreviation = abbreviations[index];
-    number = number / Math.pow(10, index * 3);
+  const largestAbbreviationIndex = abbreviations.length - 1;
+  let abbreviationIndex = 0;
+  if (mergedOptions.abbreviation) {
+    abbreviationIndex = getAbbreviationIndex(number, largestAbbreviationIndex);
+    number /= 1000 ** abbreviationIndex;
   }
 
   if (
@@ -129,10 +146,27 @@ export default function formatNumber(
     });
   }
 
+  let numberString = mergedOptions.fixed
+    ? number.toFixed(mergedOptions.decimals)
+    : number.toString();
+  if (mergedOptions.abbreviation) {
+    const displayedValue = mergedOptions.fixed ? Number(numberString) : number;
+    const additionalUnits = getAbbreviationIndex(
+      displayedValue,
+      largestAbbreviationIndex - abbreviationIndex,
+    );
+    if (additionalUnits > 0) {
+      number = displayedValue / 1000 ** additionalUnits;
+      abbreviationIndex += additionalUnits;
+      numberString = mergedOptions.fixed
+        ? number.toFixed(mergedOptions.decimals)
+        : number.toString();
+    }
+  }
+  const abbreviation = abbreviations[abbreviationIndex];
+
   const regex = /\B(?=(\d{3})+(?!\d))/g;
-  const [integers, decimals] = mergedOptions.fixed
-    ? number.toFixed(mergedOptions.decimals).split(".")
-    : number.toString().split(".");
+  const [integers, decimals] = numberString.split(".");
 
   let formattedNumber = "";
 
@@ -144,9 +178,8 @@ export default function formatNumber(
       formattedNumber = formattedIntegers;
     }
   } else if (mergedOptions.style === "rc") {
-    const string = mergedOptions.fixed ? number.toFixed(mergedOptions.decimals) : number.toString();
-    if (string.length === 4) {
-      formattedNumber = string.replace(".", ",");
+    if (numberString.length === 4) {
+      formattedNumber = numberString.replace(".", ",");
     } else {
       const formattedIntegers = integers.replace(regex, " ");
       if (decimals) {
