@@ -1,4 +1,4 @@
-**Journalism Format v1.1.16**
+**Journalism Format v1.1.17**
 
 ***
 
