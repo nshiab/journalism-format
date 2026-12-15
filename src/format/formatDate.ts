@@ -105,6 +105,12 @@ export default function formatDate(
     timeZone = options.timeZone;
   }
 
+  if (format === "YYYY-MM-DD" && timeZone === "UTC") {
+    // ISO uses year zero and signed extended years, unlike the Intl pattern below.
+    const year = date.getUTCFullYear();
+    if (year >= 1 && year <= 9999) return date.toISOString().slice(0, 10);
+  }
+
   const mergedOptions: {
     style: "cbc" | "rc";
     abbreviations: boolean;
