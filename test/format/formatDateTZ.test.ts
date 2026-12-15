@@ -55,6 +55,35 @@ test("formatDate should respect timeZone option for 'DayOfWeek, HH:MM period TZ'
   expect(formattedET).toStrictEqual("Sunday, 7 a.m. ET");
 });
 
+test.each([
+  ["2024-02-29T23:59:59.999Z", "2024-02-29"],
+  ["2024-03-01T00:00:00.000Z", "2024-03-01"],
+  ["0001-01-01T00:00:00Z", "0001-01-01"],
+  ["0999-02-03T00:00:00Z", "0999-02-03"],
+  ["9999-12-31T23:59:59.999Z", "9999-12-31"],
+  ["0000-01-01T00:00:00Z", "0001-01-01"],
+  ["-000001-01-01T00:00:00Z", "0002-01-01"],
+  ["+010000-01-01T00:00:00Z", "10000-01-01"],
+])("formatDate preserves the UTC calendar date for %s in both styles", (input, expected) => {
+  const instant = new Date(input);
+  expect(formatDate(instant, "YYYY-MM-DD", { utc: true })).toBe(expected);
+  expect(formatDate(instant, "YYYY-MM-DD", { utc: true, style: "rc" })).toBe(expected);
+});
+
+test("formatDate uses the requested zone for YYYY-MM-DD unless UTC takes precedence", () => {
+  const midnight = new Date("2024-03-01T00:00:00Z");
+  expect(formatDate(midnight, "YYYY-MM-DD", { timeZone: "Canada/Pacific" })).toBe("2024-02-29");
+  expect(formatDate(midnight, "YYYY-MM-DD", { timeZone: "Canada/Pacific", utc: true })).toBe(
+    "2024-03-01",
+  );
+});
+
+test("formatDate rejects invalid dates before formatting a UTC calendar date", () => {
+  expect(() => formatDate(new Date(NaN), "YYYY-MM-DD", { utc: true })).toThrow(
+    "Invalid Date is not a valid Date.",
+  );
+});
+
 test("formatDate should respect utc option regardless of system TZ", () => {
   const formattedUTC = formatDate(date, "HH:MM period TZ", {
     utc: true,
